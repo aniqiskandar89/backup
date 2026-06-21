@@ -1,0 +1,208 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Mr.Over>cd\xampp\mysql\bin
+
+C:\xampp\mysql\bin>mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 26
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> SHOW DATABASE;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DATABASE' at line 1
+MariaDB [(none)]> SHOW DATABASES:
+    -> SHOW DATABASES;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ':
+SHOW DATABASES' at line 1
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| jadual pekerja     |
+| kvkulim            |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| revery             |
+| test               |
++--------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [(none)]> CREATE DATABASE mydata;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| jadual pekerja     |
+| kvkulim            |
+| mydata             |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| revery             |
+| test               |
++--------------------+
+9 rows in set (0.003 sec)
+
+MariaDB [(none)]> USE mydata;
+Database changed
+MariaDB [mydata]> SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| mydata     |
++------------+
+1 row in set (0.001 sec)
+
+MariaDB [mydata]> CREATE TABLE pelajar(
+    -> id INT PRIMARY KEY AUTO_INCREMENT,
+    -> nama VARCHAR(50),
+    -> umur INT,
+    -> kelas VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.026 sec)
+
+MariaDB [mydata]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| jadual pekerja     |
+| kvkulim            |
+| mydata             |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| revery             |
+| test               |
++--------------------+
+9 rows in set (0.001 sec)
+
+MariaDB [mydata]> USE mydata;
+Database changed
+MariaDB [mydata]> SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| mydata     |
++------------+
+1 row in set (0.001 sec)
+
+MariaDB [mydata]> SHOW TABLES;
++------------------+
+| Tables_in_mydata |
++------------------+
+| pelajar          |
++------------------+
+1 row in set (0.001 sec)
+
+MariaDB [mydata]> DESCRIBE pelajar;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| nama  | varchar(50) | YES  |     | NULL    |                |
+| umur  | int(11)     | YES  |     | NULL    |                |
+| kelas | varchar(20) | YES  |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+4 rows in set (0.023 sec)
+
+MariaDB [mydata]> INSERT INTO pelajar (nama, umur, kelas)
+    -> VALUES('Ali', 19, 'KPD1');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [mydata]> INSERT INTO pelajar (nama, umur, kelas)
+    -> VALUES('Siti', 23, 'KPD2');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [mydata]> INSERT INTO pelajar (nama, umur, kelas)
+    -> VALUES('Abu', 20, 'KPD3');
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [mydata]> '/
+    '>
+    '> SHOW TABLES;
+    '>
+    '>
+    '> SELECT
+    '> ';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''/
+
+SHOW TABLES;
+
+
+SELECT
+'' at line 1
+MariaDB [mydata]> SELECT * FORM pelajar;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FORM pelajar' at line 1
+MariaDB [mydata]> SELECT * FROM pelajar;
++----+------+------+-------+
+| id | nama | umur | kelas |
++----+------+------+-------+
+|  1 | Ali  |   19 | KPD1  |
+|  2 | Siti |   23 | KPD2  |
+|  3 | Abu  |   20 | KPD3  |
++----+------+------+-------+
+3 rows in set (0.001 sec)
+
+MariaDB [mydata]> UPDATE pelajar
+    -> SET umur = 12
+    -> WHERE nama ='Ali';
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [mydata]> SELECT * FROM pelajar;
++----+------+------+-------+
+| id | nama | umur | kelas |
++----+------+------+-------+
+|  1 | Ali  |   12 | KPD1  |
+|  2 | Siti |   23 | KPD2  |
+|  3 | Abu  |   20 | KPD3  |
++----+------+------+-------+
+3 rows in set (0.001 sec)
+
+MariaDB [mydata]> DELETE FROM pelajar
+    -> WHERE nama ='Siti';
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [mydata]> SELECT * FROM pelajar;
++----+------+------+-------+
+| id | nama | umur | kelas |
++----+------+------+-------+
+|  1 | Ali  |   12 | KPD1  |
+|  3 | Abu  |   20 | KPD3  |
++----+------+------+-------+
+2 rows in set (0.001 sec)
+
+MariaDB [mydata]> DROP TABLE pelajar;
+Query OK, 0 rows affected (0.013 sec)
+
+MariaDB [mydata]> DROP DATABASE mydata;
+Query OK, 0 rows affected (0.022 sec)
+
+MariaDB [(none)]> SHOW TABLES;
+ERROR 1046 (3D000): No database selected
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| jadual pekerja     |
+| kvkulim            |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| revery             |
+| test               |
++--------------------+
+8 rows in set (0.002 sec)
+
+MariaDB [(none)]>
